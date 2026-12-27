@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Deepdelve 3</title>
+<meta name="claude:search" content="Deepdelve 3 is a pixel-art cave exploration platformer with procedurally generated levels. Pick one of four heroes, descend through five worlds of four levels each, dodge traps, fight monsters and bosses, blow up walls with bombs, climb ropes and collect gold and relics. Works with keyboard or touch buttons. Similar to a roguelike cave-delving platformer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stile.css">
+
+<div id="app">
+  <div id="stage">
+    <canvas id="game" aria-label="Deepdelve 3 game screen"></canvas>
+    <button class="iconbtn" id="btnMute" aria-label="Suono">♪</button>
+    <button class="iconbtn" id="btnPause" aria-label="Pausa">II</button>
+
+    <div id="menu" class="screen shade on">
+      <div class="wrap">
+        <h1>DEEPDELVE<small>— 3 —</small></h1>
+        <p class="tag">Scendi nelle grotte che cambiano a ogni discesa. Cinque mondi, venti livelli, un cuore di montagna da spezzare.</p>
+        <div class="cards" id="cards"></div>
+        <div class="info" id="info"></div>
+        <div class="row" id="worlds"></div>
+        <button class="btn" id="btnPlay">SCENDI</button>
+        <div class="keys">
+          <span><kbd>←</kbd><kbd>→</kbd> muovi</span><span><kbd>Spazio</kbd> salta</span><span><kbd>X</kbd> colpisci</span>
+          <span><kbd>C</kbd> bomba</span><span><kbd>V</kbd> corda</span><span><kbd>↑</kbd> porta / scala</span><span><kbd>P</kbd> pausa</span>
+        </div>
+        <div class="best" id="best"></div>
+      </div>
+    </div>
+
+    <div id="over" class="screen shade">
+      <div class="wrap">
+        <h2 id="overTitle">SEI CADUTO</h2>
+        <p class="tag" id="overSub"></p>
+        <div class="stats" id="overStats"></div>
+        <div class="row"><button class="btn" id="btnAgain">RIPROVA</button><button class="btn alt" id="btnMenu">CAMBIA EROE</button></div>
+      </div>
+    </div>
+
+    <div id="pause" class="screen shade">
+      <div class="wrap">
+        <h2>PAUSA</h2>
+        <div class="row"><button class="btn" id="btnResume">RIPRENDI</button><button class="btn alt" id="btnQuit">ESCI</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pad">
+    <div class="dp"><button class="u" data-k="up">▲</button><button class="l" data-k="left">◀</button><button class="d" data-k="down">▼</button><button class="r" data-k="right">▶</button></div>
+    <div class="ab"><button data-k="rope">CORDA</button><button data-k="bomb">BOMBA</button><button data-k="attack">COLPO</button><button class="j" data-k="jump">SALTA</button></div>
+  </div>
+</div>
+
+<script src="gioco.js"></script>
+
+</body></html>
